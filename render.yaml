@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sidemann-smart-agent
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUPPETEER_EXECUTABLE_PATH
+        value: /usr/bin/chromium
+      - key: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD
+        value: "true"
+    disk:
+      name: bot-data
+      mountPath: /app/auth_info
+      sizeGB: 1
